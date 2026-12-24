@@ -1,0 +1,11 @@
+/build/
+__pycache__/
+*.log
+*.raw
+*.apk
+*.keystore
+*.dex
+/.tablet-monitor-token
+/panel
+/paski
+/panel.png
