@@ -1,0 +1,25 @@
+digraph TabletMonitor {
+    graph [bgcolor="#0b1220", pad=0.36, dpi=145, rankdir=LR, nodesep=0.35,
+           ranksep=0.80, splines=polyline, fontname="DejaVu Sans",
+           label=<<FONT COLOR="#f8fafc" POINT-SIZE="23"><B>Galaxy Tab 10.1 · Drugi monitor / Second display</B></FONT>>,
+           labelloc=t, labeljust=l];
+    node [shape=box, style="rounded,filled", color="#3b516f", fillcolor="#16243a",
+          fontcolor="#f8fafc", fontname="DejaVu Sans", fontsize=12, margin="0.22,0.16"];
+    edge [fontname="DejaVu Sans", fontsize=10, fontcolor="#e2e8f0", penwidth=2, arrowsize=0.8];
+
+    linux [label=<<B>Komputer / PC</B><BR/>Linux · X11 · RandR<BR/>Drugi ekran / Extended desktop<BR/>1280 × 720 (16:9)>];
+    tablet [label=<<B>Samsung GT-P7500</B><BR/>Android 4.0.4 · Tegra 2<BR/>Odbiornik / Receiver<BR/>Autostart · Dotyk / Touch>];
+    usbhost [label=<<B>Próba USB / USB experiment</B><BR/>GStreamer · ADB forward>];
+    usbtab [label=<<B>Dekoder / Decoder</B><BR/>MediaPlayer · NVIDIA OMX>];
+
+    linux -> tablet [color="#38bdf8", label="Wi-Fi · TCP 8560  \n Obraz / Video · JPEG   "];
+    tablet -> linux [color="#a78bfa", constraint=false,
+                     label="Ten sam TCP / Same TCP  \n Dotyk / Touch · XTEST   "];
+    linux -> tablet [color="#34d399", label="Wi-Fi · TCP 8561  \n Dźwięk / Audio · PCM   "];
+    usbhost -> usbtab [color="#fbbf24", label="USB · TCP 27184  \n RTSP / H.264   "];
+
+    {rank=same; linux; usbhost;}
+    {rank=same; tablet; usbtab;}
+    linux -> usbhost [style=invis];
+    tablet -> usbtab [style=invis];
+}

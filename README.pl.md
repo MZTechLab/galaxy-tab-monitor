@@ -2,6 +2,8 @@
 
 [English version](README.md)
 
+![Schemat komputera z Linuksem i tabletu z Androidem. Pokazuje obraz, dotyk i dźwięk po Wi-Fi oraz osobną próbę USB.](docs/architecture.png)
+
 Projekt zamienia Samsunga GT-P7500 (Tegra 2, Android 4.0.4) w drugi monitor komputera z Linuksem i X11. Można przeciągać na niego okna, klikać i przeciągać jednym palcem oraz przewijać dwoma. Tablet może uruchomić odbiornik wraz z Androidem i czekać na komputer. Przeglądarka na tablecie nie jest potrzebna.
 
 ## Wdrożenie na Linuksie
@@ -42,6 +44,8 @@ echo on | sudo tee /sys/class/drm/cardX-HDMI-A-Y/status
 # Cofnięcie wymuszenia wykrywania:
 echo detect | sudo tee /sys/class/drm/cardX-HDMI-A-Y/status
 ```
+
+Jeśli po ponownym podłączeniu stacji dokującej lub monitora wróci mały ekran HDMI, pulpit mógł ponownie aktywować wymuszone złącze. Sprawdź `xrandr --listactivemonitors` i wyłącz tylko wyjście tabletu poleceniem `xrandr --output HDMI-1 --off`. Aby usunąć wymuszenie, użyj `detect` jak wyżej. Na testowym komputerze ponowne podłączenie stacji zmieniło również nazwę RandR monitora zewnętrznego. Sprawdź aktualne nazwy przed uruchomieniem skryptu. Jeśli film w Firefoksie jest cichy, a dźwięk testowy działa, sprawdź `pactl list short sink-inputs` podczas odtwarzania. W naszej sesji odświeżenie karty przywróciło strumień Firefoksa w PulseAudio.
 
 ## Jak płynie obraz, dotyk i dźwięk
 

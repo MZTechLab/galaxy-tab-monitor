@@ -2,6 +2,8 @@
 
 [Polska wersja](README.pl.md)
 
+![Diagram of the Linux host and Android tablet, with Wi-Fi video, touch and audio, plus the separate USB experiment.](docs/architecture.png)
+
 Reuse the Samsung GT-P7500 (Tegra 2, Android 4.0.4) as a second display for a Linux X11 desktop. Drag windows onto the tablet, tap and drag with one finger, and scroll with two fingers. The receiver can start with Android and wait for the computer. No browser is needed on the tablet.
 
 ## Build and run on Linux
@@ -42,6 +44,8 @@ echo on | sudo tee /sys/class/drm/cardX-HDMI-A-Y/status
 # Undo the detection override when you no longer need it:
 echo detect | sudo tee /sys/class/drm/cardX-HDMI-A-Y/status
 ```
+
+If a small HDMI display reappears after reconnecting a dock or an external monitor, the desktop may have re-enabled the forced connector. Check `xrandr --listactivemonitors` and turn off only the tablet output with `xrandr --output HDMI-1 --off`. Use `detect` as shown above to remove the override. On the test system, reconnecting the dock also changed the RandR name of the external monitor. Check the current output names before running the layout script. If Firefox plays video silently while the system test sound works, check `pactl list short sink-inputs` during playback. Reloading the video tab restored its PulseAudio stream in the tested session.
 
 ## Transport and measured results
 
